@@ -1,1 +1,65 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0f172a;
+  color: #f8fafc;
+  margin: 0;
+  padding: 0;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between; /* Empuja uno a la izquierda y otro a la derecha */
+  align-items: center;
+  width: 500px; /* Mismo ancho que tu canvas #gameBoard */
+  margin: 20px auto 12px auto; /* Centra el bloque de 500px en la pantalla */
+  box-sizing: border-box;
+}
+
+.header-container h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+#score {
+  margin: 0;
+  font-weight: bold;
+  color: #38bdf8;
+}
+
+#gameContainer {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+#gameBoard {
+  background-color: #1e293b;
+  border: 3px solid #38bdf8;
+  align-self: center;
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 500px;
+  max-width: 100%;
+  margin: 12px auto 0 auto;
+  box-sizing: border-box;
+}
+
+.button-group button {
+  margin: 0;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: #22c55e;
+  color: #052e16;
+  transition: background-color 0.3s ease;
+}
+
+.button-group button:hover {
+background-color: #16a34a;}
