@@ -3,8 +3,6 @@ import { App } from './app';
 
 describe('App', () => {
   let fixture: ReturnType<typeof TestBed.createComponent<App>>;
-  // any a propósito: los tests necesitan leer el estado interno (serpiente,
-  // dirección, signals) que en el componente es privado o protegido.
   let app: any;
 
   beforeEach(async () => {
@@ -43,9 +41,9 @@ describe('App', () => {
   });
 
   it('should not allow a 180 degree turn', () => {
-    app.setDirection('left'); // va hacia la derecha, girar a la izquierda es dar la vuelta
+    app.setDirection('left');
     app.step();
-    expect(app.snake[0].x).toBe(6); // sigue hacia la derecha
+    expect(app.snake[0].x).toBe(6);
   });
 
   it('should grow by one and add 5 points when eating food', () => {

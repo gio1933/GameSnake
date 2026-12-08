@@ -1,6 +1,6 @@
 <div class="header-container">
   <h1>Snake Game</h1>
-  <div class="score">Score: {{ score() }}</div>
+  <div class="score">Puntaje: {{ score() }}</div>
 </div>
 
 <div id="gameContainer">
@@ -8,15 +8,15 @@
 
   @if (gameOver()) {
     <div class="game-over">
-      Game Over — Score: {{ score() }}
+      Fin del Juego — Puntaje: {{ score() }}
       <button type="button" (click)="resetGame()">Jugar de nuevo</button>
     </div>
   }
 
   <div class="button-group">
-    <button id="startButton" type="button" (click)="startGame()">Start Game</button>
-    <button id="pauseButton" type="button" (click)="pauseGame()">Pause Game</button>
-    <button id="resetButton" type="button" (click)="resetGame()">Reset Game</button>
+    <button id="startButton" type="button" (click)="startGame()">Iniciar Juego</button>
+    <button id="pauseButton" type="button" (click)="pauseGame()">Pausar Juego</button>
+    <button id="resetButton" type="button" (click)="resetGame()">Reiniciar Juego</button>
   </div>
 
   <div class="dpad" aria-label="Controles de dirección">
@@ -27,8 +27,8 @@
   </div>
 
   <p class="hint">
-    Controles: flechas del teclado o WASD para moverse, Espacio para
-    pausar/reanudar. Come la comida roja (+5 puntos) y no choques
-    con las paredes ni contigo misma.
+    Controles: flechas del teclado o WASD para moverse, Espacio para pausar/reanudar. 
+    Puntos: Come la comida roja (+5 puntos)
+    Reglas: no choques con las paredes ni contigo misma.
   </p>
 </div>
