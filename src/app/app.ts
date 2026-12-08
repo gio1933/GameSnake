@@ -158,8 +158,7 @@ export class App implements AfterViewInit, OnDestroy {
       this.endGame();
       return;
     }
-    // Colisión consigo misma (la cola se mueve, así que no cuenta el último segmento
-    // cuando no se está comiendo).
+    // Colisión consigo misma (la cola se mueve, así que no cuenta el último segmento cuando no se está comiendo).
     const eating = next.x === this.food.x && next.y === this.food.y;
     const body = eating ? this.snake : this.snake.slice(0, -1);
     if (body.some((c) => c.x === next.x && c.y === next.y)) {
@@ -230,7 +229,7 @@ export class App implements AfterViewInit, OnDestroy {
     }
     const ctx = canvas.getContext('2d');
     if (!ctx) {
-      return; // jsdom en los tests no tiene contexto 2d; el juego no depende de él.
+      return; 
     }
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(0, 0, COLS * CELL_SIZE, ROWS * CELL_SIZE);
@@ -264,15 +263,15 @@ export class App implements AfterViewInit, OnDestroy {
       ctx.fillStyle = '#f8fafc';
       ctx.font = 'bold 36px Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('Game Over', (COLS * CELL_SIZE) / 2, 280);
+      ctx.fillText('Fin del Juego', (COLS * CELL_SIZE) / 2, 280);
       ctx.font = '20px Arial, sans-serif';
       ctx.fillText(
-        `Score: ${this.score()}`,
+        `Puntaje: ${this.score()}`,
         (COLS * CELL_SIZE) / 2,
         320,
       );
       ctx.fillText(
-        'Pulsa Reset para jugar de nuevo',
+        'Pulsa Reiniciar o Jugar de Nuevo para volver a jugar',
         (COLS * CELL_SIZE) / 2,
         350,
       );
@@ -281,7 +280,7 @@ export class App implements AfterViewInit, OnDestroy {
       ctx.font = '20px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(
-        'Pulsa Start o una flecha para jugar',
+        'Pulsa Iniciar o una flecha para jugar',
         (COLS * CELL_SIZE) / 2,
         300,
       );
