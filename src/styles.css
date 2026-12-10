@@ -5,20 +5,25 @@ body {
   color: #f8fafc;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
 
 .header-container {
   display: flex;
   justify-content: space-between; /* Empuja uno a la izquierda y otro a la derecha */
   align-items: center;
-  width: 500px; /* Mismo ancho que tu canvas #gameBoard */
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: 100%;
+  max-width: 500px; /* Mismo ancho que tu canvas #gameBoard */
   margin: 20px auto 12px auto; /* Centra el bloque de 500px en la pantalla */
+  padding: 0 12px;
   box-sizing: border-box;
 }
 
 .header-container h1 {
   margin: 0;
-  font-size: 36px;
+  font-size: clamp(24px, 7vw, 36px);
 }
 
 #score {
@@ -30,29 +35,45 @@ body {
 #gameContainer {
   display: flex;
   flex-direction: column;
-  margin-top: 20px;
+  align-items: center;
+  width: 100%;
+  max-width: 540px;
+  margin: 20px auto 0;
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 
 #gameBoard {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  aspect-ratio: 5 / 6;
   background-color: #1e293b;
   border: 3px solid #38bdf8;
+  box-sizing: border-box;
   align-self: center;
 }
 
 .button-group {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  width: 500px;
-  max-width: 100%;
+  gap: 8px;
+  width: 100%;
+  max-width: 500px;
   margin: 12px auto 0 auto;
   box-sizing: border-box;
 }
 
 .button-group button {
+  flex: 1 1 auto;
+  min-width: 100px;
   margin: 0;
-  padding: 10px 20px;
+  padding: 10px 12px;
   font-size: 16px;
+  white-space: nowrap;
   cursor: pointer;
   border: none;
   border-radius: 6px;
@@ -63,3 +84,18 @@ body {
 
 .button-group button:hover {
 background-color: #16a34a;}
+
+@media (max-width: 480px) {
+  .header-container {
+    margin-top: 12px;
+  }
+
+  #gameContainer {
+    margin-top: 12px;
+  }
+
+  .button-group button {
+    font-size: 14px;
+    padding: 10px 8px;
+  }
+}
