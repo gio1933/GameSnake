@@ -1,4 +1,9 @@
 .game-over {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
   margin: 12px auto 0;
   padding: 12px 20px;
   width: 500px;
@@ -24,8 +29,9 @@
 
 .dpad {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   margin-top: 12px;
 }
 
@@ -44,12 +50,31 @@
   background-color: #475569;
 }
 
+/* Botones más grandes para tocar con el dedo en pantallas táctiles */
+@media (pointer: coarse), (max-width: 600px) {
+  .dpad button {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+}
+
 .hint {
-  width: 500px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 500px;
   margin: 12px auto 20px;
   box-sizing: border-box;
   text-align: center;
   color: #94a3b8;
   font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .hint {
+    font-size: 13px;
+  }
+
+  .game-over {
+    padding: 10px 12px;
+  }
 }
