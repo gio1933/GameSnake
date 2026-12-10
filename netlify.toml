@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+  publish = "dist/snake_game/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
